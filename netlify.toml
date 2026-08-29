@@ -69,6 +69,34 @@
     Strict-Transport-Security = "max-age=31536000"
 
 
+#  ── Caché del navegador ──────────────────────────────────────────
+#  Medido en el sitio real (no local): FCP 824ms y CLS 0 incluso
+#  simulando una conexión de 1.6 Mbps con la CPU limitada — el sitio
+#  ya es rápido, así que no hay nada estructural que optimizar ahí.
+#
+#  Lo único que faltaba: sin esta regla, Netlify manda
+#  "Cache-Control: max-age=0, must-revalidate" en todo, y cada visita
+#  repetida vuelve a pedirle al servidor CSS, JS e imágenes que no
+#  cambiaron. Duraciones moderadas a propósito, no "1 año immutable":
+#  el sitio se sigue editando seguido, y con nombres de archivo fijos
+#  (sin hash de versión) una caché demasiado larga escondería un
+#  cambio recién publicado. Ctrl+F5 siempre lo destraba igual.
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"   # 1 día: el logo y la vista previa casi no cambian
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"    # 1 hora
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"    # 1 hora
+
+
 #  ── Documentación fuera del sitio público ───────────────────────
 #  Estos archivos viven en el repo (sirven para mantener el sitio),
 #  pero no son parte de la web. Sin estas reglas quedarían accesibles

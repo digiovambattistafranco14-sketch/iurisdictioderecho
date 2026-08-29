@@ -285,6 +285,56 @@ primero) el texto se salía del círculo entre 4 y 17 px en todos los anchos.
 Si se cambia el texto o el tamaño del sello, hay que volver a repartir los
 cortes en forma de rombo y comprobar que entre.
 
+## Botones redondeados + optimización (2026-08-01)
+
+### Botones
+
+`.btn` (WhatsApp, Instagram, el dorado de Previsional) tenía `border-radius:0`
+a propósito, para que se sintiera un sello de tinta sobre papel. El cliente lo
+sintió muy cuadrado. Pasó a **`.5rem`** — ni el rectángulo de esquina viva de
+antes, ni una píldora que rompiera la identidad de sello/expediente del resto
+del sitio. El botón flotante de WhatsApp (`.fab`) ya era un círculo y no se
+tocó; las tarjetas de Consultas (`.qa`) ya tenían una curva sutil y tampoco.
+
+El detalle que hay que cuidar si se vuelve a tocar: `.btn::after` es el marco
+fantasma que aparece corrido en el hover (el efecto de sello con sombra). Tiene
+`border-radius:inherit` a propósito — si el radio del botón cambia y el del
+`::after` no lo sigue, quedan esquinas rectas asomando detrás de un botón
+redondeado.
+
+### Optimización
+
+Medido el sitio real en producción (no local, para que la latencia de red
+cuente) simulando una conexión de 1.6 Mbps con la CPU limitada: **First
+Contentful Paint 824ms, CLS 0**. El sitio ya era rápido — el trabajo pesado
+se había hecho en rondas anteriores (compresión de imágenes, la CSP, el fix
+de `scripting: enabled`). No había un cuello de botella real que perseguir.
+
+Se encontraron y arreglaron dos cosas concretas:
+
+1. **Caché del navegador.** Netlify mandaba `Cache-Control: max-age=0,
+   must-revalidate` en todo, así que cada visita repetida revalidaba CSS, JS
+   e imágenes que no habían cambiado. Ahora `netlify.toml` cachea `/img/*` un
+   día y `/css/*` + `/js/*` una hora — moderado a propósito: el sitio se sigue
+   editando seguido y los nombres de archivo no llevan hash de versión, así
+   que una caché de "1 año immutable" escondería un cambio recién publicado.
+   Un Ctrl+F5 lo destraba igual.
+
+2. **Cinco transiciones de `padding-left`** (el efecto "la fila se corre a la
+   derecha" en el índice de Áreas, Previsional, Contacto y Cómo trabajamos)
+   pasaron a `transform: translateX()`. Mismo efecto visual, pero se resuelve
+   en la capa de composición del navegador en vez de recalcular el layout de
+   la fila en cada hover. Verificado que el desplazamiento (0.7–0.9rem) entra
+   siempre dentro del margen lateral de la sección (`--gut`, mínimo 1,25rem),
+   así que ninguna fila se sale del borde derecho al desplazarse.
+
+**Quedaron dos transiciones de `padding`/`max-width` sin tocar, a propósito:**
+la del `.nav` que se achica al scrollear (dispara una sola vez por cruce de
+umbral, no en cada hover) y la del `.fab__label` que revela el texto
+"Consultanos" del botón flotante (necesita un cambio real de ancho para hacerle
+lugar al texto; convertirla habría significado rehacer el mecanismo de
+revelado por una ganancia que no se iba a notar).
+
 ## Revisión crítica (2026-08-01)
 
 Pasada de control de calidad sobre el sitio ya entregado, antes de darlo por

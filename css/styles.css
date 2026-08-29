@@ -180,7 +180,9 @@ ul,ol{list-style:none}
   padding:.72rem 1.3rem;
   background:var(--bg);color:var(--fg);
   font-size:.9rem;font-weight:600;line-height:1;
-  border-radius:0;                 /* nada de píldoras: bordes rectos, como un sello */
+  /* Ni el rectángulo de esquina viva de antes, ni una píldora: un radio
+     chico mantiene el aire de sello/expediente sin sentirse un bloque. */
+  border-radius:.5rem;
   position:relative;
   transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out),filter .25s;
 }
@@ -188,7 +190,9 @@ ul,ol{list-style:none}
 .btn:hover{transform:translate(-2px,-2px)}
 .btn:active{transform:none}
 .btn::after{
-  content:"";position:absolute;inset:0;z-index:-1;
+  /* Mismo radio que el botón: si no, el offset del hover asoma esquinas
+     rectas detrás de un botón redondeado. */
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
   border:1px solid currentColor;opacity:0;
   transition:transform .35s var(--ease-out),opacity .3s;
 }
@@ -523,11 +527,14 @@ ul,ol{list-style:none}
   gap:clamp(.7rem,1.6vw,1.1rem);
   width:100%;padding:clamp(.95rem,2vw,1.35rem) 0;
   position:relative;
-  transition:padding-left .45s var(--ease-out);
+  /* transform en vez de padding-left: mismo desplazamiento visual, pero
+     solo en la capa de composición — sin recalcular layout en cada hover.
+     .85rem entra sobrado dentro del --gut (1.25rem mínimo) de la sección. */
+  transition:transform .45s var(--ease-out);
 }
 .toc__btn::-webkit-details-marker{display:none}
 .toc__row:hover .toc__btn,
-.toc__row:has(.toc__det[open]) .toc__btn{padding-left:.85rem}
+.toc__row:has(.toc__det[open]) .toc__btn{transform:translateX(.85rem)}
 
 .toc__n{
   font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;
@@ -606,10 +613,10 @@ ul,ol{list-style:none}
   gap:.2rem 1rem;
   padding:clamp(1rem,2.2vw,1.4rem) 0;
   border-bottom:1px solid var(--ink-line);
-  transition:padding-left .4s var(--ease-out),background .4s var(--ease);
+  transition:transform .4s var(--ease-out),background .4s var(--ease);
 }
 .tramites li:hover{
-  padding-left:.8rem;
+  transform:translateX(.8rem);
   background:linear-gradient(90deg,rgba(200,162,83,.07),transparent 70%);
 }
 .tramites i{
@@ -677,9 +684,9 @@ ul,ol{list-style:none}
   gap:clamp(1rem,3vw,2.5rem);
   padding:clamp(1.6rem,3.5vw,2.4rem) 0;
   border-bottom:1px solid var(--line);
-  transition:padding-left .45s var(--ease-out);
+  transition:transform .45s var(--ease-out);
 }
-.step:hover{padding-left:.9rem}
+.step:hover{transform:translateX(.9rem)}
 .step__n{
   font-family:var(--serif);font-style:italic;font-weight:300;
   font-size:clamp(2rem,1.4rem + 1.8vw,3rem);
@@ -716,9 +723,9 @@ ul,ol{list-style:none}
   display:grid;grid-template-columns:8.5rem minmax(0,1fr);
   gap:.35rem 1rem;align-items:baseline;
   padding:1.1rem 0;border-bottom:1px solid var(--ink-line);
-  transition:padding-left .4s var(--ease-out);
+  transition:transform .4s var(--ease-out);
 }
-.contact__data > div:hover{padding-left:.7rem}
+.contact__data > div:hover{transform:translateX(.7rem)}
 .contact__data dt{
   font-family:var(--mono);font-size:.63rem;
   letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep);
