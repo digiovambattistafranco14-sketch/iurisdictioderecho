@@ -46,13 +46,13 @@ buscá y reemplazá en **`index.html`**:
 
 | Dato | Valor actual | Aparece en |
 |---|---|---|
-| WhatsApp | `5492213585005` | 6 links `wa.me/...` |
-| Teléfono | `221 358-5005` | sección Contacto + JSON-LD |
+| WhatsApp | `5492215370102` | 6 links `wa.me/...` |
+| Teléfono | `221 537-0102` | sección Contacto + JSON-LD |
 | Email | `garciayasociados_estjuridico@outlook.com` | sección Contacto + JSON-LD |
 | Instagram | `iurisdictioderecho` | 3 links + JSON-LD |
 
 > Formato de WhatsApp: `54` (país) + `9` (celular) + `221` (área sin el 0) +
-> `3585005`. Si el número cambia, respetá ese formato o el link no abre el chat.
+> `5370102`. Si el número cambia, respetá ese formato o el link no abre el chat.
 
 Mensaje precargado actual en los 6 links: **"Hola, quisiera hacer una consulta"**.
 Para cambiarlo, editá el parámetro `?text=` — va URL-encodeado, con los espacios
