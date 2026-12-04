@@ -4,3 +4,5 @@ claude.md
 CLAUDE.md
 netlify.toml
 .gitignore
+.env*
+.vercel
