@@ -24,10 +24,21 @@ img/*.png           Material de referencia original del Instagram
 
 ## Dominio
 
-El sitio vive en **https://iurisdictioderecho.netlify.app/**. Ese dominio está
-escrito en cuatro lugares de `index.html`: `canonical`, `og:url`, `og:image` y
-el bloque JSON-LD. Si algún día se pasa a un dominio propio, hay que cambiarlo
-en los cuatro.
+El sitio vive en **https://iurisdictioderecho.com/**, publicado en Vercel desde
+la rama `main` de GitHub: cada `git push` se publica solo.
+
+- El dominio se compró en **Hostinger**, que sigue manejando el DNS. Ahí hay dos
+  registros que apuntan a Vercel: `A @ → 216.198.79.1` y
+  `CNAME www → 5f686e228e82cc12.vercel-dns-017.com`. Los registros de correo
+  (MX, SPF y DMARC) son los que puso Hostinger y declaran que el dominio no
+  manda mails; si algún día se arma un correo con el dominio, hay que cambiarlos
+- `www.iurisdictioderecho.com` redirige (308) al dominio sin `www`, desde la
+  configuración de dominios del proyecto en Vercel
+- `iurisdictioderecho.vercel.app` sigue andando como dirección técnica
+
+El dominio está escrito en cuatro lugares de `index.html`: `canonical`,
+`og:url`, `og:image` y el bloque JSON-LD. Si cambia, hay que cambiarlo en los
+cuatro.
 
 > `og:url` y `og:image` **tienen que ser URLs absolutas**. Los rastreadores de
 > WhatsApp, Instagram y Facebook no resuelven rutas relativas: con una ruta
