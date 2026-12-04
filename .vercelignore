@@ -1,0 +1,6 @@
+# Archivos del repo que no son parte del sitio público
+README.md
+claude.md
+CLAUDE.md
+netlify.toml
+.gitignore
