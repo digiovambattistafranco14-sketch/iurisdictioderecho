@@ -11,9 +11,13 @@ Sin build, sin dependencias, sin framework. Se abre haciendo doble clic en
 ```
 index.html          Página completa (todas las secciones)
 css/styles.css      Sistema de diseño + layout + animaciones
-js/main.js          Nav, acordeones, reveal on scroll, menú móvil
-netlify.toml        Cabeceras de seguridad (ver "Seguridad")
-img/logo.jpg        Logo optimizado (74 KB) — el que usa la página
+js/main.js          Scroll suave, parallax, reveals, contadores, nav, acordeones, menú móvil
+fonts/*.woff2       Tipografías alojadas en el propio sitio (ver "Tipografías")
+vercel.json         Cabeceras de seguridad y caché para Vercel (ver "Seguridad")
+netlify.toml        Las mismas cabeceras, para Netlify
+img/logo-*.avif     Logo en AVIF y WebP, 560 y 816 px — lo que carga la página
+img/logo-*.webp
+img/logo.jpg        Logo en JPG: respaldo para navegadores viejos e ícono de iPhone
 img/og.jpg          Vista previa al compartir el link (2400x1260)
 img/*.png           Material de referencia original del Instagram
 ```
@@ -87,8 +91,42 @@ Paleta tomada de las piezas reales del estudio, al inicio de `styles.css`:
 | `--paper` | `#EFEAE0` | Papel oficio |
 | `--rail` | `clamp(2.75rem, 5.5vw, 6rem)` | Margen donde cae la regla vertical |
 
-Tipografías (Google Fonts): **Fraunces** (serif editorial, títulos),
-**Archivo** (texto), **JetBrains Mono** (foliatura, etiquetas, datos).
+Tipografías: **Fraunces** (serif editorial, títulos), **Archivo** (texto),
+**JetBrains Mono** (foliatura, etiquetas, datos).
+
+### Tipografías
+
+Se sirven desde `/fonts`, no desde Google Fonts: así **la IP de quien visita no
+le llega a Google**. En un estudio jurídico eso pesa: alguien que consulta por
+un divorcio o una causa penal no deja rastro en un tercero. De paso carga más
+rápido (no hay que conectarse a otros dos servidores) y la CSP queda en `'self'`.
+
+Son variables y solo con el subset latino, que alcanza para el español. Fraunces
+está recortada a pesos 300–600, eje `WONK` y `SOFT` fijo en 0: pasó de 270 KB
+a 149 KB. **Si se usa un peso fuera de ese rango, hay que volver a bajarla.**
+Las tres de la carátula se precargan con `<link rel="preload">`.
+
+## Movimiento
+
+- **Scroll suave con inercia** (`main.js`): la rueda y el touchpad persiguen un
+  objetivo en vez de saltar de a escalones. Usa el scroll nativo de la ventana
+  (no mueve el contenido con transform), así que siguen andando la barra, el
+  teclado, el "buscar en la página" y `position: sticky`. En pantallas táctiles
+  no interviene. La inercia se ajusta con `FOLLOW`: más bajo, más se desliza
+- **Anclas** del menú viajan con el mismo motor, con una curva de aceleración
+- **Parallax de la carátula** (solo en pantallas de más de 1024 px): el texto y
+  la placa se quedan atrás a distinto ritmo mientras sube el expediente
+- **Regla de margen**: se traza al cargar y se va entintando de dorado según
+  cuánto se lleva leído
+- **Títulos de sección** suben desde una línea de corte; el resto de los bloques
+  aparece fundiéndose, y los que entran juntos se escalonan solos
+- **Trazo de tinta**: una línea dorada recorre cada fila del índice, cada inciso
+  y cada paso cuando aparecen
+- **Cifras del libro mayor** cuentan hasta su valor
+
+Todo se apaga con `prefers-reduced-motion`. Las entradas son animaciones CSS
+sobre `translate`, no transiciones de `transform`, para no chocar con los
+hovers de filas y tarjetas (antes esos bloques aparecían de golpe).
 
 ## Secciones
 
@@ -147,7 +185,8 @@ encabezado, y los tres menús (escritorio, móvil y pie).
   el segundo tiene que seguir conteniendo al primero
 - Frases en latín (*in itinere*, *ab intestato*) marcadas `lang="la"` para que
   se pronuncien bien en un lector de pantalla en español
-- Respeta `prefers-reduced-motion` (apaga el sello, los reveals y el scroll suave)
+- Respeta `prefers-reduced-motion` (apaga el sello, los reveals, el parallax,
+  los contadores y el scroll suave)
 - Foliatura y sello marcados `aria-hidden`: son decorativos, y la leyenda de
   cobertura provincial está además en texto real para lectores de pantalla
 - Hoja de estilos de impresión (los acordeones se imprimen abiertos)
@@ -160,7 +199,8 @@ encabezado, y los tres menús (escritorio, móvil y pie).
 El sitio es estático: no hay backend, ni formularios, ni base de datos, ni datos
 de usuarios. Eso ya elimina de entrada las vulnerabilidades más comunes
 (inyección SQL, XSS por entrada de usuario, robo de sesiones). Lo que queda se
-cubre desde **`netlify.toml`**, que Netlify aplica solo al desplegar.
+cubre con cabeceras HTTP, declaradas igual en **`vercel.json`** y en
+**`netlify.toml`**. Si cambiás una, cambiá la otra.
 
 | Cabecera | Qué evita |
 |---|---|
@@ -178,7 +218,8 @@ Además:
   abre no pueda tocar la que queda atrás
 - `README.md` y `claude.md` devuelven 404: viven en el repo porque sirven para
   mantener el sitio, pero no son parte de la web pública. Sin esa regla
-  quedarían accesibles en `tudominio.com/README.md`
+  quedarían accesibles en `tudominio.com/README.md`. En Vercel eso lo hace
+  `.vercelignore`, que además deja afuera los `.env` y las capturas de referencia
 
 ### Notas para quien edite esto después
 
@@ -193,16 +234,6 @@ Además:
   una fuente nueva), la CSP lo va a bloquear hasta que lo declares. Es la idea:
   el bloqueo avisa que entró una dependencia nueva. Se ve en la consola del
   navegador (F12)
-
-### Mejora pendiente: alojar las tipografías
-
-Hoy las fuentes vienen de Google Fonts, así que **la IP de cada visitante llega
-a Google** en cada carga. En un estudio jurídico eso pesa: alguien que consulta
-por un divorcio o una causa penal deja rastro en un tercero.
-
-Descargar los `.woff2` y servirlos desde `/fonts` cerraría eso, y de paso
-mejoraría la velocidad y permitiría endurecer la CSP (se caerían las dos
-excepciones a `fonts.googleapis.com` y `fonts.gstatic.com`).
 
 ## Publicar
 

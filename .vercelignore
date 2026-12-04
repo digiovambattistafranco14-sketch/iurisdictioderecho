@@ -6,3 +6,8 @@ netlify.toml
 .gitignore
 .env*
 .vercel
+# Capturas de referencia: no las usa la página
+img/algunas publicaciones.png
+img/logo del estudio.png
+img/perfil y demas.png
+img/servicios.png

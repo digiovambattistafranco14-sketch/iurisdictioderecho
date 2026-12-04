@@ -22,8 +22,8 @@
     # script o un iframe en el HTML, el navegador se niega a correrlo.
     #
     #   script-src 'self'      → solo js/main.js, nada externo ni inline
-    #   style-src  ...         → CSS propio + la hoja de Google Fonts
-    #   font-src   ...         → los .woff2 de Google Fonts
+    #   style-src  ...         → solo el CSS propio
+    #   font-src   'self'      → las fuentes alojadas en /fonts
     #   img-src    'self' data: → imágenes propias + el favicon y la
     #                             textura de grano, que van embebidos
     #                             como data: URI dentro del CSS
@@ -36,7 +36,7 @@
     # en el HTML. Es un permiso de estilos, no de scripts: no permite
     # ejecutar código. Si algún día se pasan esos retardos a clases de
     # CSS, se puede sacar y quedaría todavía más cerrado.
-    Content-Security-Policy = "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; upgrade-insecure-requests"
 
     # Clickjacking: impide que el sitio se cargue dentro de un iframe
     # ajeno. Duplica a frame-ancestors, para navegadores viejos.
@@ -81,6 +81,13 @@
 #  el sitio se sigue editando seguido, y con nombres de archivo fijos
 #  (sin hash de versión) una caché demasiado larga escondería un
 #  cambio recién publicado. Ctrl+F5 siempre lo destraba igual.
+# Las fuentes no cambian nunca: si algún día se cambian, se cambia
+# también el nombre del archivo, así que pueden cachearse un año.
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 [[headers]]
   for = "/img/*"
   [headers.values]

@@ -26,9 +26,13 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0A0B'/%3E%3Cg stroke='%23C8A253' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M32 16v34'/%3E%3Cpath d='M16 22h32'/%3E%3Cpath d='M22 50h20'/%3E%3C/g%3E%3Cpath d='M16 22 8 38h16zM48 22l-8 16h16z' fill='none' stroke='%23C8A253' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="img/logo.jpg">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Archivo:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Fuentes alojadas en el propio sitio (antes venían de Google Fonts):
+     sin dos conexiones extra a otros servidores y recortadas a los pesos
+     y ejes que de verdad se usan. Las tres de la carátula se precargan
+     para que el título aparezca con su tipografía desde el primer cuadro. -->
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 
 <script type="application/ld+json">
@@ -118,8 +122,8 @@
     </p>
 
     <h1 class="cover__title">
-      <span class="reveal" style="--d:.05s">Iurisdictio</span>
-      <span class="cover__title-2 reveal" style="--d:.14s"><em>Derecho</em></span>
+      <span class="reveal reveal--mask" style="--d:.05s">Iurisdictio</span>
+      <span class="cover__title-2 reveal reveal--mask" style="--d:.14s"><em>Derecho</em></span>
     </h1>
 
     <p class="cover__slogan reveal" style="--d:.24s">El derecho <b>dicho</b></p>
@@ -143,7 +147,11 @@
   </div>
 
   <figure class="cover__plate reveal" style="--d:.48s">
-    <img src="img/logo.jpg" alt="Logo de Iurisdictio Derecho sobre una biblioteca jurídica" width="816" height="810" fetchpriority="high" decoding="async">
+    <picture>
+      <source type="image/avif" srcset="img/logo-560.avif 560w, img/logo-816.avif 816w" sizes="(max-width:1024px) 17rem, 23rem">
+      <source type="image/webp" srcset="img/logo-560.webp 560w, img/logo-816.webp 816w" sizes="(max-width:1024px) 17rem, 23rem">
+      <img src="img/logo.jpg" alt="Logo de Iurisdictio Derecho sobre una biblioteca jurídica" width="816" height="810" fetchpriority="high">
+    </picture>
 
     <!-- Sello de goma estampado sobre la placa: así queda siempre sobre
          fondo oscuro y acompaña a la placa en cualquier tamaño. -->
@@ -163,7 +171,7 @@
   <div class="sheet__inner">
     <header class="sheet__head">
       <span class="fol">f. 02</span>
-      <h2 class="h-sec">El estudio</h2>
+      <h2 class="reveal reveal--mask h-sec">El estudio</h2>
     </header>
 
     <div class="studio__cols">
@@ -190,15 +198,15 @@
 
     <ul class="ledger">
       <li class="reveal">
-        <b>03</b>
+        <b data-count="3" data-pad="2">03</b>
         <span>años de ejercicio</span>
       </li>
       <li class="reveal" style="--d:.07s">
-        <b>10</b>
+        <b data-count="10">10</b>
         <span>áreas de práctica</span>
       </li>
       <li class="reveal" style="--d:.14s">
-        <b>5.2<i>k</i></b>
+        <b><span data-count="5.2" data-dec="1">5.2</span><i>k</i></b>
         <span>nos siguen en Instagram</span>
       </li>
       <li class="reveal" style="--d:.21s">
@@ -214,7 +222,7 @@
   <div class="sheet__inner">
     <header class="sheet__head">
       <span class="fol">f. 03</span>
-      <h2 class="h-sec">Áreas de práctica</h2>
+      <h2 class="reveal reveal--mask h-sec">Áreas de práctica</h2>
       <p class="sheet__note">Índice. Tocá cualquier entrada para leer el detalle.</p>
     </header>
 
@@ -356,7 +364,7 @@
   <div class="prev__inner">
     <div class="prev__intro">
       <span class="fol fol--light">f. 03 bis</span>
-      <h2 class="h-sec h-sec--light">Jubilaciones<br>y pensiones</h2>
+      <h2 class="reveal reveal--mask h-sec h-sec--light">Jubilaciones<br>y pensiones</h2>
       <p class="reveal">
         Es donde más plata se pierde por no consultar a tiempo. Un haber mal liquidado
         o un año de servicios sin reconocer te acompaña el resto de la vida.
@@ -384,7 +392,7 @@
   <div class="sheet__inner">
     <header class="sheet__head">
       <span class="fol">f. 04</span>
-      <h2 class="h-sec h-sec--it">«Dr., una pregunta…»</h2>
+      <h2 class="reveal reveal--mask h-sec h-sec--it">«Dr., una pregunta…»</h2>
       <p class="sheet__note">Las que más nos llegan por mensaje privado. Respuestas cortas y sin latín.</p>
     </header>
 
@@ -427,7 +435,7 @@
   <div class="sheet__inner">
     <header class="sheet__head">
       <span class="fol">f. 05</span>
-      <h2 class="h-sec">Cómo trabajamos</h2>
+      <h2 class="reveal reveal--mask h-sec">Cómo trabajamos</h2>
     </header>
 
     <ol class="steps__list">
@@ -461,7 +469,7 @@
   <div class="contact__inner">
     <div class="contact__pitch">
       <span class="fol fol--light">f. 06</span>
-      <h2 class="h-sec h-sec--light">Contanos<br>tu caso</h2>
+      <h2 class="reveal reveal--mask h-sec h-sec--light">Contanos<br>tu caso</h2>
       <p class="lead reveal">
         Respondemos de lunes a viernes. Si es urgente —una detención, un plazo que vence,
         una cobertura médica negada— escribinos igual fuera de horario y lo vemos.
