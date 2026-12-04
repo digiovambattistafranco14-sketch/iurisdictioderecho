@@ -1,0 +1,9 @@
+# Iurisdictio Derecho — https://iurisdictioderecho.com/
+# Todo el sitio es público: buscadores y asistentes de IA pueden leerlo
+# y citarlo. Si algún día se quiere excluir el entrenamiento de modelos
+# (GPTBot, ClaudeBot, Google-Extended, CCBot…), se agrega acá un
+# "Disallow: /" para esos agentes: no afecta a Google ni a las citas.
+User-agent: *
+Allow: /
+
+Sitemap: https://iurisdictioderecho.com/sitemap.xml

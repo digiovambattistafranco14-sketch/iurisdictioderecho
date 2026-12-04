@@ -202,7 +202,8 @@
   /* ── Reveal on scroll ────────────────────────────────────
      Los bloques que entran juntos en pantalla se escalonan solos
      (salvo los que ya traen su propio retardo en el HTML). */
-  const revealables = document.querySelectorAll('.reveal');
+  // La carátula anima sola con CSS al cargar (ver styles.css): no pasa por acá
+  const revealables = [...document.querySelectorAll('.reveal')].filter(el => !el.closest('.cover'));
 
   if (reduce || !('IntersectionObserver' in window)) {
     revealables.forEach(el => el.classList.add('is-in'));

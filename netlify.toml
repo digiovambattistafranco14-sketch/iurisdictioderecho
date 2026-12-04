@@ -109,6 +109,17 @@
 #  pero no son parte de la web. Sin estas reglas quedarían accesibles
 #  en tudominio.com/README.md y tudominio.com/claude.md.
 
+#  ── Mudanza al dominio propio ────────────────────────────────────
+#  El sitio ahora vive en https://iurisdictioderecho.com/ (Vercel).
+#  Esta copia en Netlify se sigue desplegando desde el mismo repo, así
+#  que la mandamos entera al dominio nuevo con un 301: Google pasa la
+#  señal acumulada al dominio nuevo y no hay dos copias compitiendo.
+[[redirects]]
+  from = "https://iurisdictioderecho.netlify.app/*"
+  to = "https://iurisdictioderecho.com/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/README.md"
   to = "/index.html"

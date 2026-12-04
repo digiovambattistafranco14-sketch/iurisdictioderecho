@@ -246,6 +246,42 @@ Además:
   el bloqueo avisa que entró una dependencia nueva. Se ve en la consola del
   navegador (F12)
 
+## SEO
+
+Auditado el 04/12/2026 con las skills de SEO (informe completo fuera del repo).
+Lo que ya está hecho:
+
+- **`robots.txt` y `sitemap.xml`** en la raíz. Si se agrega una página nueva,
+  sumala al sitemap con su `<lastmod>`
+- **`llms.txt`**: resumen del estudio para asistentes de IA. Si cambian áreas,
+  teléfono o mail, actualizalo junto con la página
+- **Datos estructurados** como `@graph`: `LegalService` (las 10 áreas en
+  `knowsAbout`, `foundingDate`, `contactPoint`), `WebSite` y `WebPage`,
+  enlazados por `@id`. **Solo datos visibles en la página**: no agregar
+  dirección, horarios, abogados ni reseñas hasta que estén publicados
+- **El `<h1>` incluye "Estudio jurídico integral · La Plata"**, no solo la marca
+- **Cada área de práctica y cada consulta es un `<h3>`**, para que Google y
+  los asistentes de IA las lean como bloques de respuesta separados
+- **La carátula anima solo con CSS** y el título nunca arranca en
+  `opacity:0`: así cuenta como pintado desde el primer cuadro (LCP)
+- `/index.html` redirige a `/` (`cleanUrls` en `vercel.json`) y la copia vieja
+  de Netlify redirige con 301 al dominio nuevo (`netlify.toml`)
+
+Lo que falta y depende del estudio (no se puede inventar):
+
+- **Perfil de Empresa de Google** (Google Business Profile): es lo que más pesa
+  para aparecer en Maps y en "abogado en La Plata". Crearlo, verificarlo y
+  sumar su URL a `sameAs`
+- **Nombre y matrícula de los abogados** (Colegio de Abogados de La Plata) en
+  la sección El estudio, y después como `Person` en el JSON-LD
+- **Dirección y horarios**, si hay oficina que reciba gente. Si se atiende
+  solo con cita o a distancia, decirlo explícitamente
+- **Confirmar si 221 537-0102 es celular**: si lo es, en formato internacional
+  es `+5492215370102` (con el 9), en `tel:` y en el JSON-LD
+- **Revisar "moratorias vigentes"** en Previsional: es un dato que cambia
+- **Aviso de privacidad** (Ley 25.326), ya que se piden documentos por WhatsApp
+- **El link de Instagram** tiene que apuntar a `https://iurisdictioderecho.com/`
+
 ## Publicar
 
 Cualquier hosting estático sirve. Las opciones más simples:

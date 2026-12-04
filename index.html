@@ -38,20 +38,96 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LegalService",
-  "name": "Iurisdictio Derecho",
-  "alternateName": "García y Asociados",
-  "slogan": "El derecho dicho",
-  "description": "Estudio jurídico integral. Derecho de familia, laboral, previsional, sucesiones, penal, ART, amparos y accidentes de tránsito.",
-  "url": "https://iurisdictioderecho.com/",
-  "telephone": "+542215370102",
-  "email": "garciayasociados_estjuridico@outlook.com",
-  "image": "https://iurisdictioderecho.com/img/og.jpg",
-  "logo": "https://iurisdictioderecho.com/img/logo.jpg",
-  "address": { "@type": "PostalAddress", "addressLocality": "La Plata", "addressRegion": "Buenos Aires", "addressCountry": "AR" },
-  "areaServed": { "@type": "State", "name": "Provincia de Buenos Aires" },
-  "sameAs": ["https://www.instagram.com/iurisdictioderecho"],
-  "priceRange": "$$"
+  "@graph": [
+    {
+      "@type": "LegalService",
+      "@id": "https://iurisdictioderecho.com/#legalservice",
+      "name": "Iurisdictio Derecho",
+      "alternateName": "García y Asociados",
+      "slogan": "El derecho dicho",
+      "description": "Estudio jurídico integral con base en La Plata y atención en toda la provincia de Buenos Aires. Derecho de las familias, laboral, ART y accidentes de trabajo, previsional y jubilaciones, sucesiones, accidentes de tránsito, amparos y salud, penal, consumidor y contratos, y ciudadanía italiana y española.",
+      "url": "https://iurisdictioderecho.com/",
+      "foundingDate": "2022",
+      "telephone": "+542215370102",
+      "email": "garciayasociados_estjuridico@outlook.com",
+      "image": "https://iurisdictioderecho.com/img/og.jpg",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://iurisdictioderecho.com/#logo",
+        "url": "https://iurisdictioderecho.com/img/logo.jpg",
+        "contentUrl": "https://iurisdictioderecho.com/img/logo.jpg",
+        "width": 816,
+        "height": 810,
+        "caption": "Iurisdictio Derecho"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "La Plata",
+        "addressRegion": "Buenos Aires",
+        "addressCountry": "AR"
+      },
+      "areaServed": {
+        "@type": "State",
+        "name": "Provincia de Buenos Aires"
+      },
+      "knowsAbout": [
+        "Derecho de las Familias",
+        "Derecho Laboral",
+        "ART y accidentes de trabajo",
+        "Previsional y jubilaciones",
+        "Sucesiones",
+        "Accidentes de tránsito",
+        "Amparos y salud",
+        "Derecho Penal",
+        "Consumidor y contratos",
+        "Ciudadanía italiana y española"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "telephone": "+542215370102",
+        "email": "garciayasociados_estjuridico@outlook.com",
+        "availableLanguage": "es",
+        "areaServed": "AR"
+      },
+      "sameAs": [
+        "https://www.instagram.com/iurisdictioderecho"
+      ],
+      "priceRange": "$$"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://iurisdictioderecho.com/#website",
+      "url": "https://iurisdictioderecho.com/",
+      "name": "Iurisdictio Derecho",
+      "alternateName": "García y Asociados",
+      "inLanguage": "es-AR",
+      "publisher": {
+        "@id": "https://iurisdictioderecho.com/#legalservice"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://iurisdictioderecho.com/#webpage",
+      "url": "https://iurisdictioderecho.com/",
+      "name": "Iurisdictio Derecho — Estudio jurídico integral en La Plata",
+      "inLanguage": "es-AR",
+      "isPartOf": {
+        "@id": "https://iurisdictioderecho.com/#website"
+      },
+      "about": {
+        "@id": "https://iurisdictioderecho.com/#legalservice"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "@id": "https://iurisdictioderecho.com/#primaryimage",
+        "url": "https://iurisdictioderecho.com/img/og.jpg",
+        "contentUrl": "https://iurisdictioderecho.com/img/og.jpg",
+        "width": 2400,
+        "height": 1260
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -116,12 +192,14 @@
   <div class="cover__grain" aria-hidden="true"></div>
 
   <div class="cover__body">
-    <p class="cover__kicker reveal">
-      <span class="cover__dot"></span>
-      Estudio jurídico integral · La Plata
-    </p>
-
+    <!-- El kicker va DENTRO del h1: así el título principal dice qué es la
+         página (estudio jurídico en La Plata) y no solo la marca. Se ve igual
+         que antes; el CSS le devuelve su tamaño chico. -->
     <h1 class="cover__title">
+      <span class="cover__kicker reveal">
+        <span class="cover__dot" aria-hidden="true"></span>
+        Estudio jurídico integral · La Plata
+      </span>
       <span class="reveal reveal--mask" style="--d:.05s">Iurisdictio</span>
       <span class="cover__title-2 reveal reveal--mask" style="--d:.14s"><em>Derecho</em></span>
     </h1>
@@ -129,7 +207,8 @@
     <p class="cover__slogan reveal" style="--d:.24s">El derecho <b>dicho</b></p>
 
     <p class="cover__lead reveal" style="--d:.32s">
-      Un estudio jurídico integral de <strong>García y Asociados</strong>. Escuchamos el
+      Iurisdictio Derecho es el estudio jurídico integral de <strong>García y Asociados</strong>,
+      con base en La Plata y atención en toda la provincia de Buenos Aires. Escuchamos el
       problema completo antes de hablar de artículos. Después sí: te decimos si te asiste
       algún derecho, qué se puede reclamar y cuánto tarda. Sin vueltas.
     </p>
@@ -182,9 +261,9 @@
           acompañamos hasta que el trámite tenga un resultado concreto.
         </p>
         <p class="just reveal">
-          Somos un estudio integral con base en La Plata. Trabajamos causas de familia,
+          Iurisdictio Derecho es un estudio integral con base en La Plata. Trabajamos causas de familia,
           laborales, previsionales y sucesorias, y litigamos en todos los departamentos
-          judiciales de la provincia. Tres años de ejercicio, cientos de consultas
+          judiciales de la provincia. En ejercicio desde 2022, cientos de consultas
           resueltas y una regla fija: el cliente se entera de lo que pasa en su causa
           antes de tener que preguntarlo.
         </p>
@@ -198,8 +277,8 @@
 
     <ul class="ledger">
       <li class="reveal">
-        <b data-count="3" data-pad="2">03</b>
-        <span>años de ejercicio</span>
+        <b>2022</b>
+        <span>abrimos el estudio</span>
       </li>
       <li class="reveal" style="--d:.07s">
         <b data-count="10">10</b>
@@ -231,7 +310,7 @@
         <details class="toc__det">
           <summary class="toc__btn">
             <span class="toc__n" aria-hidden="true">01</span>
-            <span class="toc__name">Derecho de las Familias</span>
+            <h3 class="toc__name">Derecho de las Familias</h3>
             <span class="toc__dots" aria-hidden="true"></span>
             <span class="toc__tag">Familia</span>
           </summary>
@@ -243,7 +322,7 @@
         <details class="toc__det">
           <summary class="toc__btn">
             <span class="toc__n" aria-hidden="true">02</span>
-            <span class="toc__name">Derecho Laboral</span>
+            <h3 class="toc__name">Derecho Laboral</h3>
             <span class="toc__dots" aria-hidden="true"></span>
             <span class="toc__tag">Trabajo</span>
           </summary>
@@ -255,7 +334,7 @@
         <details class="toc__det">
           <summary class="toc__btn">
             <span class="toc__n" aria-hidden="true">03</span>
-            <span class="toc__name">ART y accidentes de trabajo</span>
+            <h3 class="toc__name">ART y accidentes de trabajo</h3>
             <span class="toc__dots" aria-hidden="true"></span>
             <span class="toc__tag">Riesgos</span>
           </summary>
@@ -267,11 +346,11 @@
         <details class="toc__det">
           <summary class="toc__btn">
             <span class="toc__n" aria-hidden="true">04</span>
-            <span class="toc__name">Previsional y jubilaciones</span>
+            <h3 class="toc__name">Previsional y jubilaciones</h3>
             <span class="toc__dots" aria-hidden="true"></span>
             <span class="toc__tag">ANSES</span>
           </summary>
-          <div class="toc__panel"><p>Jubilación con y sin aportes, pensión por fallecimiento, PNC y retiro por invalidez, reconocimiento de servicios y reajuste de haberes. <a href="#previsional">Ver el detalle completo en f. 03 bis →</a></p></div>
+          <div class="toc__panel"><p>Jubilación con y sin aportes, pensión por fallecimiento, PNC y retiro por invalidez, reconocimiento de servicios y reajuste de haberes. <a href="#previsional">Ver el detalle de jubilaciones y pensiones →</a></p></div>
         </details>
       </li>
 
@@ -279,7 +358,7 @@
         <details class="toc__det">
           <summary class="toc__btn">
             <span class="toc__n" aria-hidden="true">05</span>
-            <span class="toc__name">Sucesiones</span>
+            <h3 class="toc__name">Sucesiones</h3>
             <span class="toc__dots" aria-hidden="true"></span>
             <span class="toc__tag">Herencia</span>
           </summary>
@@ -291,7 +370,7 @@
         <details class="toc__det">
           <summary class="toc__btn">
             <span class="toc__n" aria-hidden="true">06</span>
-            <span class="toc__name">Accidentes de tránsito</span>
+            <h3 class="toc__name">Accidentes de tránsito</h3>
             <span class="toc__dots" aria-hidden="true"></span>
             <span class="toc__tag">Daños</span>
           </summary>
@@ -303,7 +382,7 @@
         <details class="toc__det">
           <summary class="toc__btn">
             <span class="toc__n" aria-hidden="true">07</span>
-            <span class="toc__name">Amparos y salud</span>
+            <h3 class="toc__name">Amparos y salud</h3>
             <span class="toc__dots" aria-hidden="true"></span>
             <span class="toc__tag">Urgente</span>
           </summary>
@@ -315,7 +394,7 @@
         <details class="toc__det">
           <summary class="toc__btn">
             <span class="toc__n" aria-hidden="true">08</span>
-            <span class="toc__name">Derecho Penal</span>
+            <h3 class="toc__name">Derecho Penal</h3>
             <span class="toc__dots" aria-hidden="true"></span>
             <span class="toc__tag">Defensa</span>
           </summary>
@@ -327,7 +406,7 @@
         <details class="toc__det">
           <summary class="toc__btn">
             <span class="toc__n" aria-hidden="true">09</span>
-            <span class="toc__name">Consumidor y contratos</span>
+            <h3 class="toc__name">Consumidor y contratos</h3>
             <span class="toc__dots" aria-hidden="true"></span>
             <span class="toc__tag">Civil</span>
           </summary>
@@ -339,7 +418,7 @@
         <details class="toc__det">
           <summary class="toc__btn">
             <span class="toc__n" aria-hidden="true">10</span>
-            <span class="toc__name">Ciudadanía italiana y española</span>
+            <h3 class="toc__name">Ciudadanía italiana y española</h3>
             <span class="toc__dots" aria-hidden="true"></span>
             <span class="toc__tag">Migratorio</span>
           </summary>
@@ -398,32 +477,32 @@
 
     <div class="faq__list">
       <details class="qa reveal">
-        <summary>¿Es obligatorio dejar herencia?</summary>
+        <summary><h3 class="qa__q">¿Es obligatorio dejar herencia?</h3></summary>
         <p>No, usted puede liquidar y gastar el producido de todos sus bienes, pero si al momento de su fallecimiento aún quedan bienes a su nombre, los mismos serán trasmitidos en herencia a quien corresponda.</p>
       </details>
 
       <details class="qa reveal">
-        <summary>Vivo lejos de La Plata, ¿me pueden atender igual?</summary>
+        <summary><h3 class="qa__q">Vivo lejos de La Plata, ¿me pueden atender igual?</h3></summary>
         <p>Sí. Atendemos en toda la provincia de Buenos Aires. Buena parte del trabajo se hace de forma remota —consultas por videollamada, documentación por WhatsApp o mail— y nos presentamos en el juzgado que corresponda a tu domicilio.</p>
       </details>
 
       <details class="qa reveal">
-        <summary>Me despidieron, ¿qué hago primero?</summary>
+        <summary><h3 class="qa__q">Me despidieron, ¿qué hago primero?</h3></summary>
         <p>No firmes nada y guardá todo: recibos, mensajes, el telegrama si lo hubo. Los plazos para intimar corren rápido y una intimación mal redactada puede debilitar el reclamo. Escribinos antes de mandar cualquier carta documento.</p>
       </details>
 
       <details class="qa reveal">
-        <summary>El padre de mis hijos no paga la cuota, ¿se puede hacer algo?</summary>
+        <summary><h3 class="qa__q">El padre de mis hijos no paga la cuota, ¿se puede hacer algo?</h3></summary>
         <p>Sí, y bastante: ejecución de la cuota, embargo de sueldo, inscripción en el Registro de Deudores Alimentarios Morosos y otras medidas que la Justicia viene aplicando con firmeza. La deuda alimentaria no se borra con el silencio.</p>
       </details>
 
       <details class="qa reveal">
-        <summary>¿Cuánto tarda una sucesión?</summary>
+        <summary><h3 class="qa__q">¿Cuánto tarda una sucesión?</h3></summary>
         <p>Depende del juzgado, de la cantidad de herederos y de si hay acuerdo entre ellos. Con documentación completa y sin conflicto, suele resolverse en meses; si hay disputa, se estira. En la primera reunión te damos un plazo realista, no uno lindo.</p>
       </details>
 
       <details class="qa reveal">
-        <summary>La obra social me negó una cobertura, ¿tengo salida?</summary>
+        <summary><h3 class="qa__q">La obra social me negó una cobertura, ¿tengo salida?</h3></summary>
         <p>Casi siempre. El amparo de salud permite pedir una medida cautelar y conseguir la prestación en días, mientras se discute el fondo. Necesitamos la negativa por escrito y la indicación médica.</p>
       </details>
     </div>

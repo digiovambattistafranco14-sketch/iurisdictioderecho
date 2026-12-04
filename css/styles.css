@@ -279,6 +279,23 @@ ul,ol{list-style:none}
   from{opacity:0;translate:0 1.75rem}
   to{opacity:1;translate:0 0}
 }
+/* La carátula no espera al JavaScript: anima sola apenas carga la página.
+   Antes también dependía del IntersectionObserver de main.js (que corre
+   con defer), y mientras tanto el título y el logo —candidatos a LCP—
+   estaban en opacity:0, que Chrome no cuenta como pintado. Ahora el
+   título y la placa entran sin pasar por opacidad 0 (máscara y
+   desplazamiento), así se pintan desde el primer cuadro. main.js los
+   excluye de su observer para no reiniciar la animación. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference){
+  .cover .reveal{opacity:1;animation:rise .9s var(--ease-out) var(--d,0s) backwards}
+  .cover .reveal--mask{animation:maskUp 1.1s var(--ease-out) var(--d,0s) backwards}
+  .cover__plate.reveal{animation:plateIn 1.1s var(--ease-out) .15s backwards}
+  .cover .cover__lead{animation-name:maskUp}   /* bloque de texto grande: también candidato a LCP */
+}
+@keyframes plateIn{
+  from{translate:0 1.5rem;scale:.97}
+  to{translate:0 0;scale:1}
+}
 @keyframes maskUp{
   from{opacity:1;translate:0 .45em;clip-path:inset(0 0 100% 0)}
   to{opacity:1;translate:0 0;clip-path:inset(-25% -10% -35% -10%)}
@@ -405,9 +422,13 @@ ul,ol{list-style:none}
 }
 .cover__body{position:relative;z-index:2;max-width:40rem}
 
-.cover__kicker{
-  display:inline-flex;align-items:center;gap:.6rem;
-  font-family:var(--mono);font-size:.68rem;
+/* Vive dentro del h1 (para que el título diga "estudio jurídico en La
+   Plata"), así que le devolvemos todo lo que el h1 le impondría: tamaño,
+   peso, interlineado y el display:block de .cover__title span. */
+.cover__title .cover__kicker{
+  display:flex;align-items:center;gap:.6rem;width:fit-content;
+  font-family:var(--mono);font-size:.68rem;font-weight:400;font-style:normal;
+  font-variation-settings:normal;line-height:1.5;
   letter-spacing:.2em;text-transform:uppercase;color:var(--on-dark-mut);
   margin-bottom:clamp(1.1rem,2.5vw,1.8rem);
 }
@@ -734,6 +755,7 @@ ul,ol{list-style:none}
   box-shadow:0 .8rem 2rem -1rem rgba(20,16,8,.25);
 }
 .qa[open]{border-color:var(--gold);background:#fff}
+.qa__q{font:inherit;letter-spacing:inherit}  /* h3 por semántica, con el look de antes */
 .qa summary{
   list-style:none;cursor:pointer;
   padding:1.15rem 3rem 1.15rem 1.35rem;
